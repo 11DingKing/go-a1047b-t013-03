@@ -44,8 +44,13 @@ type PackingList struct {
 	Items []PackingItem `json:"items"`
 }
 
-// TotalWeight returns the aggregate weight of all packing-list items.
+// TotalWeight returns the aggregate weight of all packing-list items. A nil
+// PackingList — a booking whose forwarder has not yet submitted the packing
+// list — reports zero declared weight.
 func (p *PackingList) TotalWeight() float64 {
+	if p == nil {
+		return 0
+	}
 	total := 0.0
 	for _, item := range p.Items {
 		total += item.WeightKg * float64(item.Quantity)
