@@ -46,6 +46,9 @@ type PackingList struct {
 
 // TotalWeight returns the aggregate weight of all packing-list items.
 func (p *PackingList) TotalWeight() float64 {
+	if p == nil {
+		return 0
+	}
 	total := 0.0
 	for _, item := range p.Items {
 		total += item.WeightKg * float64(item.Quantity)
